@@ -20,8 +20,14 @@ export const handler = async (event) => {
   }
 
   const d = payload.data || {};
-  const name = String(d.name || payload.name || '').trim();
-  const [firstName, ...rest] = name.split(/\s+/);
+  // New form sends first_name / last_name; older submissions sent one "name" field.
+  let firstName = String(d.first_name || '').trim();
+  let lastName = String(d.last_name || '').trim();
+  if (!firstName && !lastName) {
+    const parts = String(d.name || payload.name || '').trim().split(/\s+/).filter(Boolean);
+    firstName = parts.shift() || '';
+    lastName = parts.join(' ');
+  }
   const smsOk = String(d.sms_consent || '').toLowerCase() === 'yes' || d.sms_consent === 'on';
   const email = String(d.email || payload.email || '').trim();
   const phone = String(d.phone || '').trim();
@@ -37,8 +43,8 @@ export const handler = async (event) => {
       `Submitted: ${payload.created_at || new Date().toISOString()}`,
     ].join('\n'),
     person: {
-      firstName: firstName || 'Website',
-      lastName: rest.join(' ') || 'Lead',
+      ...(firstName ? { firstName } : {}),
+      ...(lastName ? { lastName } : {}),
       emails: email ? [{ value: email }] : [],
       phones: phone ? [{ value: phone }] : [],
       tags: ['Website', smsOk ? 'SMS Opt-In' : 'No SMS Consent'],

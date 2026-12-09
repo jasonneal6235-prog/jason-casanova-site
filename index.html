@@ -123,9 +123,10 @@
     <form id="form" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contact">
       <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-      <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div><label for="f-first">First name</label><input id="f-first" name="first_name" autocomplete="given-name" required></div>
+      <div><label for="f-last">Last name</label><input id="f-last" name="last_name" autocomplete="family-name"></div>
+      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       <div><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-      <div class="full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       <div class="full"><label for="f-int">I'm interested in</label><select id="f-int" name="interest"><option>Buying with a VA loan</option><option>Buying a rental or next home</option><option>Selling a home</option><option>Relocating (PCS)</option><option>Something else</option></select></div>
       <div class="full"><label for="f-msg">Message</label><textarea id="f-msg" name="message"></textarea></div>
       <div class="full consent">
