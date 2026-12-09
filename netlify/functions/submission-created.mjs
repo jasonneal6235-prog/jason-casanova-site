@@ -1,6 +1,6 @@
 // Runs automatically every time a Netlify form submission is verified.
 // Sends "contact" form leads into Follow Up Boss as a General Inquiry.
-// Needs one environment variable in Netlify (Functions scope): FUB_API_KEY.
+// Needs the Follow Up Boss API key in Netlify as FUB_API_KEY (or "Followupboss", the name used on this site).
 export const handler = async (event) => {
   let payload;
   try {
@@ -13,7 +13,7 @@ export const handler = async (event) => {
   console.log('submission-created fired for form:', formName);
   if (!payload || formName !== 'contact') return { statusCode: 200, body: 'ignored' };
 
-  const key = (process.env.FUB_API_KEY || '').trim();
+  const key = (process.env.FUB_API_KEY || process.env.Followupboss || '').trim();
   if (!key) {
     console.error('FUB_API_KEY is not set or not available to functions');
     return { statusCode: 500, body: 'missing key' };
