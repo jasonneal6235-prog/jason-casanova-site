@@ -34,3 +34,7 @@ Set `FUB_API_KEY` in Netlify: Site configuration > Environment variables.
 ## Before launch
 - Replace the two `Placeholder` license numbers in the footer of every page.
 - Make sure the sender name in the opt-in text matches the name on your Follow Up Boss Business Registration and EIN.
+
+## TREC notices
+- Footer link "Texas Real Estate Commission Information About Brokerage Services" opens `/assets/IABS-Jason-Casanova.pdf` (TREC IABS 1-2 with Collective Realty, Michael Campos and Jason's contact info filled in). Replace this file when TREC updates the form or any license/contact info changes.
+- The Consumer Protection Notice (CN 1-5) has no fields to fill in and may not be altered, so the link goes to TREC's official copy.

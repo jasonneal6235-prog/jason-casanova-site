@@ -25,6 +25,13 @@
   fieldset{border:0;margin:0;padding:0;min-width:0}
   .req{color:var(--gold)}
   #addr-box[hidden]{display:none}
+  dialog{border:1px solid var(--gold);background:var(--navy);color:#fff;padding:24px;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+  dialog::backdrop{background:rgba(5,9,22,.75)}
+  dialog h2{font-size:18px}
+  .dgrid{display:grid;gap:14px;margin-top:16px}
+  .dbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .agent-sum{margin-top:10px;font-size:14px;color:#dfe1e8}
+  .agent-sum button{background:none;border:0;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer;padding:0 0 0 6px}
 </style>
 </head>
 <body class="navy">
@@ -53,15 +60,29 @@
 
       <div><label for="f-first">First name <span class="req">*</span></label><input id="f-first" name="first_name" autocomplete="given-name" required></div>
       <div><label for="f-last">Last name <span class="req">*</span></label><input id="f-last" name="last_name" autocomplete="family-name" required></div>
-      <div><label for="f-phone">Mobile phone <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+      <div><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="f-phone">Mobile phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
 
       <fieldset class="full"><legend>Are you working with a real estate agent? <span class="req">*</span></legend>
         <div class="choice">
           <label><input type="radio" name="has_agent" value="No" required> No</label>
           <label><input type="radio" name="has_agent" value="Yes"> Yes</label>
         </div>
+        <p class="agent-sum" id="agent-sum" hidden></p>
       </fieldset>
+
+      <dialog id="agent-dlg" aria-labelledby="agent-h">
+        <h2 id="agent-h">Who's your agent?</h2>
+        <p class="fine" style="margin-top:8px">So I can loop them in on this home.</p>
+        <div class="dgrid">
+          <div><label for="a-name">Agent's name <span class="req">*</span></label><input id="a-name" name="agent_name" autocomplete="off"></div>
+          <div><label for="a-brk">Brokerage</label><input id="a-brk" name="agent_brokerage" autocomplete="off"></div>
+          <div><label for="a-phone">Agent's phone</label><input id="a-phone" name="agent_phone" type="tel" inputmode="tel" autocomplete="off"></div>
+          <div><label for="a-email">Agent's email</label><input id="a-email" name="agent_email" type="email" autocomplete="off"></div>
+        </div>
+        <p class="fine" id="a-err" style="color:var(--gold);min-height:1.4em;margin-top:8px"></p>
+        <div class="dbtns"><button type="button" class="btn" id="a-save">Save</button><button type="button" class="btn line" id="a-cancel">Cancel</button></div>
+      </dialog>
 
       <div><label for="f-time">When are you hoping to move?</label><select id="f-time" name="timeline"><option value="">Choose one</option><option>0–3 months</option><option>3–6 months</option><option>6–12 months</option><option>Just looking</option></select></div>
       <div><label for="f-fin">Pre-approved or paying cash?</label><select id="f-fin" name="financing"><option value="">Choose one</option><option>Pre-approved</option><option>Paying cash</option><option>Not yet</option><option>Not sure</option></select></div>
@@ -92,7 +113,7 @@
     <div class="legal">
       <span>Jason Casanova, REALTOR®, TX license # 844729 · 210-421-4245</span>
       <span>Brokered by Collective Realty, 13526 George Rd, Ste 103, San Antonio, TX 78230. Brokerage license # 9011915. Broker: Michael Campos, license # 557320.</span>
-      <span class="tlinks"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="https://www.trec.texas.gov/forms/information-about-brokerage-services">Information About Brokerage Services</a><a href="https://www.trec.texas.gov/forms/consumer-protection-notice">Texas Real Estate Commission Consumer Protection Notice</a></span>
+      <span class="tlinks"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/assets/IABS-Jason-Casanova.pdf">Texas Real Estate Commission Information About Brokerage Services</a><a href="https://www.trec.texas.gov/forms/consumer-protection-notice">Texas Real Estate Commission Consumer Protection Notice</a></span>
       <span>Equal Housing Opportunity.</span>
     </div>
   </div>
@@ -113,6 +134,37 @@
     set('p-id', id); set('p-street', h.street); set('p-city', h.city); set('p-state', h.state); set('p-zip', h.zip);
     document.getElementById('where').textContent = h.street + (h.city ? ', ' + h.city : '');
   } catch (e) { askAddress(); }
+})();
+</script>
+<script>
+(() => {
+  const f = document.getElementById('oh-form'), dlg = document.getElementById('agent-dlg');
+  const a = { name: f.agent_name, brk: f.agent_brokerage, phone: f.agent_phone, email: f.agent_email };
+  const sum = document.getElementById('agent-sum'), err = document.getElementById('a-err');
+  const clearAgent = () => { Object.values(a).forEach(i => i.value = ''); sum.hidden = true; };
+  const showSum = () => {
+    const bits = [a.name.value, a.brk.value].filter(Boolean).join(', ');
+    sum.innerHTML = '';
+    sum.append('Agent: ' + bits);
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Edit'; b.onclick = openDlg;
+    sum.append(b); sum.hidden = false;
+  };
+  function openDlg() { err.textContent = ''; dlg.showModal(); a.name.focus(); }
+  f.querySelectorAll('input[name=has_agent]').forEach(r => r.addEventListener('change', () => {
+    if (r.checked && r.value === 'Yes') openDlg(); else if (r.checked) clearAgent();
+  }));
+  document.getElementById('a-save').onclick = () => {
+    if (!a.name.value.trim()) { err.textContent = "Please enter your agent's name."; a.name.focus(); return; }
+    if (a.email.value && !a.email.checkValidity()) { err.textContent = 'That email looks off.'; a.email.focus(); return; }
+    dlg.close(); showSum();
+  };
+  const cancel = () => { if (!a.name.value.trim()) { f.querySelector('input[name=has_agent][value=Yes]').checked = false; clearAgent(); } dlg.close(); };
+  document.getElementById('a-cancel').onclick = cancel;
+  dlg.addEventListener('cancel', e => { e.preventDefault(); cancel(); });
+  f.addEventListener('submit', e => {
+    const yes = f.querySelector('input[name=has_agent][value=Yes]').checked;
+    if (yes && !a.name.value.trim()) { e.preventDefault(); openDlg(); }
+  });
 })();
 </script>
 </body>

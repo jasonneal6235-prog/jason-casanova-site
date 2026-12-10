@@ -77,6 +77,9 @@ function openHouseEvent(payload) {
     description: [
       `Open house sign-in: ${where}`,
       `Working with an agent: ${clean(d.has_agent) || '-'}`,
+      ...(hasAgent
+        ? [`Their agent: ${[clean(d.agent_name), clean(d.agent_brokerage), clean(d.agent_phone), clean(d.agent_email)].filter(Boolean).join(' | ') || 'not given'}`]
+        : []),
       `Buying timeline: ${clean(d.timeline) || '-'}`,
       `Pre-approved / cash: ${clean(d.financing) || '-'}`,
       `Owns a home: ${owns || '-'}`,
