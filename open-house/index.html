@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open House Sign-In | Jason Casanova Real Estate</title>
+<meta name="description" content="Sign in to the open house hosted by Jason Casanova, REALTOR® with Collective Realty.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .oh{max-width:640px;margin:0 auto}
+  .oh h1{font-size:clamp(22px,5vw,32px)}
+  .oh .where{margin-top:10px;font-size:17px;font-weight:500;color:var(--gold)}
+  .oh .intro{margin-top:12px;color:#c9cbd3}
+  .oh form{margin-top:24px}
+  .choice{display:flex;gap:10px;flex-wrap:wrap}
+  .choice label{display:flex;align-items:center;gap:8px;margin:0;padding:12px 16px;border:1px solid #3B4554;background:#141f42;color:#fff;font-size:14px;letter-spacing:.04em;text-transform:none;cursor:pointer;min-height:48px}
+  .choice input{width:20px;height:20px;min-height:0;padding:0;margin:0;accent-color:#DBB950}
+  .choice label:has(input:checked){border-color:var(--gold)}
+  legend{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9cbd3;margin-bottom:8px;padding:0}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  .req{color:var(--gold)}
+  #addr-box[hidden]{display:none}
+</style>
+</head>
+<body class="navy">
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="/" aria-label="Jason Casanova, Collective Realty, home"><img src="/assets/logo-mark.png" alt="" width="40" height="40"><span><b>JASON CASANOVA</b><small>COLLECTIVE REALTY</small></span></a>
+  </nav>
+</header>
+
+<main class="band navy" style="padding-top:clamp(28px,5vw,56px)">
+  <div class="oh">
+    <h1>Welcome in</h1>
+    <p class="where" id="where">Open house sign-in</p>
+    <p class="intro">Thanks for stopping by. Sign in and I'll send you the details on this home, plus anything similar that comes up.</p>
+
+    <form id="oh-form" name="open-house" method="POST" action="/open-house/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="open-house">
+      <input type="hidden" name="property_id" id="p-id">
+      <input type="hidden" name="property_street" id="p-street">
+      <input type="hidden" name="property_city" id="p-city">
+      <input type="hidden" name="property_state" id="p-state">
+      <input type="hidden" name="property_zip" id="p-zip">
+      <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+      <div class="full" id="addr-box" hidden><label for="f-addr">Home you're visiting <span class="req">*</span></label><input id="f-addr" name="property_typed" placeholder="Street address"></div>
+
+      <div><label for="f-first">First name <span class="req">*</span></label><input id="f-first" name="first_name" autocomplete="given-name" required></div>
+      <div><label for="f-last">Last name <span class="req">*</span></label><input id="f-last" name="last_name" autocomplete="family-name" required></div>
+      <div><label for="f-phone">Mobile phone <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+
+      <fieldset class="full"><legend>Are you working with a real estate agent? <span class="req">*</span></legend>
+        <div class="choice">
+          <label><input type="radio" name="has_agent" value="No" required> No</label>
+          <label><input type="radio" name="has_agent" value="Yes"> Yes</label>
+        </div>
+      </fieldset>
+
+      <div><label for="f-time">When are you hoping to move?</label><select id="f-time" name="timeline"><option value="">Choose one</option><option>0–3 months</option><option>3–6 months</option><option>6–12 months</option><option>Just looking</option></select></div>
+      <div><label for="f-fin">Pre-approved or paying cash?</label><select id="f-fin" name="financing"><option value="">Choose one</option><option>Pre-approved</option><option>Paying cash</option><option>Not yet</option><option>Not sure</option></select></div>
+      <div class="full"><label for="f-own">Do you own a home now?</label><select id="f-own" name="owns_home"><option value="">Choose one</option><option>No, I rent / live with family</option><option>Yes, and I'm thinking of selling</option><option>Yes, keeping it</option></select></div>
+
+      <fieldset class="full"><legend>Are you a veteran or in the military?</legend>
+        <div class="choice">
+          <label><input type="radio" name="military" value="Yes"> Yes</label>
+          <label><input type="radio" name="military" value="Military spouse"> Military spouse</label>
+          <label><input type="radio" name="military" value="No"> No</label>
+        </div>
+      </fieldset>
+
+      <div class="full"><label for="f-notes">Anything you're looking for?</label><textarea id="f-notes" name="notes" style="min-height:80px"></textarea></div>
+
+      <div class="full consent">
+        <input type="checkbox" id="f-sms" name="sms_consent" value="yes">
+        <label for="f-sms">I agree to be contacted by Jason Casanova, REALTOR® with Collective Realty via call, email, and text for real estate services. To opt out, you can reply STOP at any time or reply HELP for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary. See our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</label>
+      </div>
+      <p class="full fine">Checking the box is optional and is not required to sign in.</p>
+      <div class="full"><button class="btn" type="submit" style="width:100%">Sign in</button></div>
+    </form>
+  </div>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <div class="legal">
+      <span>Jason Casanova, REALTOR®, TX license # 844729 · 210-421-4245</span>
+      <span>Brokered by Collective Realty, 13526 George Rd, Ste 103, San Antonio, TX 78230. Brokerage license # 9011915. Broker: Michael Campos, license # 557320.</span>
+      <span class="tlinks"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="https://www.trec.texas.gov/forms/information-about-brokerage-services">Information About Brokerage Services</a><a href="https://www.trec.texas.gov/forms/consumer-protection-notice">Texas Real Estate Commission Consumer Protection Notice</a></span>
+      <span>Equal Housing Opportunity.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(async () => {
+  const set = (id, v) => { document.getElementById(id).value = v || ''; };
+  const box = document.getElementById('addr-box'), typed = document.getElementById('f-addr');
+  const askAddress = () => { box.hidden = false; typed.required = true; };
+  try {
+    const want = new URLSearchParams(location.search).get('home');
+    const res = await fetch('/open-houses.json', { cache: 'no-store' });
+    const data = await res.json();
+    const id = want || data.current;
+    const h = id && data.homes && data.homes[id];
+    if (!h) return askAddress();
+    set('p-id', id); set('p-street', h.street); set('p-city', h.city); set('p-state', h.state); set('p-zip', h.zip);
+    document.getElementById('where').textContent = h.street + (h.city ? ', ' + h.city : '');
+  } catch (e) { askAddress(); }
+})();
+</script>
+</body>
+</html>

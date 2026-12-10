@@ -1,0 +1,7 @@
+{
+  "_how_to_use": "Before each open house: add the home under 'homes' (short id, any name), then set 'current' to that id. The QR code (casanovatxhomes.com/oh) always opens the current home. Set 'current' to \"\" to make visitors type the address. To show a specific home regardless of 'current', link to casanovatxhomes.com/oh?home=ID.",
+  "current": "",
+  "homes": {
+    "818-wall": { "street": "818 Wall St", "city": "New Braunfels", "state": "TX", "zip": "78130" }
+  }
+}

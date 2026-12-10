@@ -7,6 +7,7 @@ Static site for casanovatxhomes.com: Jason Casanova, REALTOR® with Collective R
 - `/privacy/` Privacy Policy (includes Follow Up Boss SMS terms)
 - `/terms/` Terms of Use
 - `/thanks/` shown after the contact form is sent
+- `/open-house/` open house sign-in (QR code link: `casanovatxhomes.com/oh`), `/open-house/thanks/` after sign-in
 
 ## How leads reach Follow Up Boss
 1. The contact form is a Netlify Form named `contact`.
@@ -14,6 +15,13 @@ Static site for casanovatxhomes.com: Jason Casanova, REALTOR® with Collective R
 3. That function posts the lead to Follow Up Boss (`POST /v1/events`, type General Inquiry, source "casanovatxhomes.com"), tagged `SMS Opt-In` or `No SMS Consent`.
 
 Set `FUB_API_KEY` in Netlify: Site configuration > Environment variables.
+
+## Open house sign-in
+1. The QR code always points to `casanovatxhomes.com/oh`, so it never needs reprinting.
+2. Before each open house, edit `open-houses.json`: add the home under `homes`, set `current` to its id, commit. Netlify redeploys in about a minute.
+3. With `current` empty, visitors type the address themselves.
+4. A specific home can be forced with `casanovatxhomes.com/oh?home=ID`.
+5. Sign-ins go to Follow Up Boss as a **Visited Open House** event, source "Open House", with the property attached and tags: `Open House`, `OH: <street>`, `SMS Opt-In`/`No SMS Consent`, plus `Has Agent`, `Veteran/Military`, `Military Spouse`, `Possible Seller` when they apply.
 
 ## One-time setup
 1. Netlify: Add new site > Import from GitHub > pick this repo. No build command; publish directory is `.`.
